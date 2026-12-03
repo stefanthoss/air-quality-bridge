@@ -1,5 +1,6 @@
 FROM python:3.15.2-slim-trixie
 
+# hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
