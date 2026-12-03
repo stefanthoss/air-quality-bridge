@@ -19,6 +19,8 @@ AQI_CATEGORIES = {
     (300, 500): "Hazardous",
 }
 
+AQI_ALGO = aqi.ALGO_EPA_2024
+
 app = Flask(__name__)
 
 ENABLE_INFLUXDB = os.environ.get("ENABLE_INFLUXDB", "false").lower() == "true"
@@ -148,10 +150,10 @@ def upload_measurement():
     try:
         if "SDS_P1" in data_points and "SDS_P2" in data_points:
             pm10, pm25 = str(data_points["SDS_P1"]), str(data_points["SDS_P2"])
-            aqi_value = float(aqi.to_aqi([(aqi.POLLUTANT_PM10, pm10), (aqi.POLLUTANT_PM25, pm25)]))
+            aqi_value = float(aqi.to_aqi([(aqi.POLLUTANT_PM10, pm10), (aqi.POLLUTANT_PM25, pm25)], algo=AQI_ALGO))
         elif "PMS_P1" in data_points and "PMS_P2" in data_points:
             pm10, pm25 = str(data_points["PMS_P1"]), str(data_points["PMS_P2"])
-            aqi_value = float(aqi.to_aqi([(aqi.POLLUTANT_PM10, pm10), (aqi.POLLUTANT_PM25, pm25)]))
+            aqi_value = float(aqi.to_aqi([(aqi.POLLUTANT_PM10, pm10), (aqi.POLLUTANT_PM25, pm25)], algo=AQI_ALGO))
         else:
             app.logger.warning(f"Measurement for {node_tag} does not contain air pollutant data.")
     except aqi.OutOfRangeError as err:
