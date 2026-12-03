@@ -33,7 +33,7 @@ In the *Configuration* / *APIs* section of your air quality sensor:
 
 ## Development / Non-Docker Usage
 
-This project uses Python 3. Install the required dependencies with
+This project uses Python 3.15, the version the Docker image is based on. Install the required dependencies with
 
 ```shell
 pip install -r requirements.txt
